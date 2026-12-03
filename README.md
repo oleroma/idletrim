@@ -151,6 +151,12 @@ build.cmd
 This publishes to `build\app` with the .NET 8 SDK. The whole folder is the app: copy
 it anywhere.
 
+Release builds run on the PC in Git Bash, with `bash .agents/agent-build pc <branch>`
+from `D:\dev\idletrim`. The repo's `build` hook runs the same `dotnet publish` into
+`build\publish` and zips it as `build\idletrim-0.1.<n>.zip` (without the models),
+which is published as a pre-release on its `build/<n>` tag.
+[How builds run on Windows](.agents/docs/building.md) explains the steps every repo shares.
+
 ## Tests
 
 The tests run in the background: windows open off-screen without taking focus, and
