@@ -1,0 +1,136 @@
+{
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "size": 1570
+  },
+  {
+   "rfilename": "README.md",
+   "size": 555
+  },
+  {
+   "rfilename": "config.json",
+   "size": 458
+  },
+  {
+   "rfilename": "onnx/model.onnx",
+   "size": 1503830180
+  },
+  {
+   "rfilename": "onnx/model_bnb4.onnx",
+   "size": 897624838
+  },
+  {
+   "rfilename": "onnx/model_fp16.onnx",
+   "size": 752182742
+  },
+  {
+   "rfilename": "onnx/model_int8.onnx",
+   "size": 380544490
+  },
+  {
+   "rfilename": "onnx/model_q4.onnx",
+   "size": 908646087
+  },
+  {
+   "rfilename": "onnx/model_q4f16.onnx",
+   "size": 498691259
+  },
+  {
+   "rfilename": "onnx/model_quantized.onnx",
+   "size": 380544490
+  },
+  {
+   "rfilename": "onnx/model_uint8.onnx",
+   "size": 380544490
+  },
+  {
+   "rfilename": "onnx/text_model.onnx",
+   "size": 1129469657
+  },
+  {
+   "rfilename": "onnx/text_model_bnb4.onnx",
+   "size": 837517980
+  },
+  {
+   "rfilename": "onnx/text_model_fp16.onnx",
+   "size": 564862230
+  },
+  {
+   "rfilename": "onnx/text_model_int8.onnx",
+   "size": 283438275
+  },
+  {
+   "rfilename": "onnx/text_model_q4.onnx",
+   "size": 842825868
+  },
+  {
+   "rfilename": "onnx/text_model_q4f16.onnx",
+   "size": 442779433
+  },
+  {
+   "rfilename": "onnx/text_model_quantized.onnx",
+   "size": 283438275
+  },
+  {
+   "rfilename": "onnx/text_model_uint8.onnx",
+   "size": 283438275
+  },
+  {
+   "rfilename": "onnx/vision_model.onnx",
+   "size": 374352089
+  },
+  {
+   "rfilename": "onnx/vision_model_bnb4.onnx",
+   "size": 60098442
+  },
+  {
+   "rfilename": "onnx/vision_model_fp16.onnx",
+   "size": 187312043
+  },
+  {
+   "rfilename": "onnx/vision_model_int8.onnx",
+   "size": 97097671
+  },
+  {
+   "rfilename": "onnx/vision_model_q4.onnx",
+   "size": 65811803
+  },
+  {
+   "rfilename": "onnx/vision_model_q4f16.onnx",
+   "size": 55903376
+  },
+  {
+   "rfilename": "onnx/vision_model_quantized.onnx",
+   "size": 97097671
+  },
+  {
+   "rfilename": "onnx/vision_model_uint8.onnx",
+   "size": 97097671
+  },
+  {
+   "rfilename": "preprocessor_config.json",
+   "size": 394
+  },
+  {
+   "rfilename": "quantize_config.json",
+   "size": 310
+  },
+  {
+   "rfilename": "special_tokens_map.json",
+   "size": 636
+  },
+  {
+   "rfilename": "tokenizer.json",
+   "size": 34363039
+  },
+  {
+   "rfilename": "tokenizer.model",
+   "size": 4241003
+  },
+  {
+   "rfilename": "tokenizer_config.json",
+   "size": 47240
+  }
+ ]
+}

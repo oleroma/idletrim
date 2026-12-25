@@ -35,8 +35,8 @@ namespace IdleTrim
         public bool AutoRes = true, AutoFps = true;
         public int Short;        // used when AutoRes is off
         public int Fps;          // used when AutoFps is off
-        public bool Nvenc, Mute;
-        public string Encoder;        // ffmpeg video encoder; null means libx264, or h264_nvenc with Nvenc
+        public bool Mute;
+        public string Encoder;        // ffmpeg video encoder; null means libx264
         public string Ext = ".mp4";   // output container
         public bool Copy;             // keep the source streams as they are: no re-encode, parts start at keyframes
         public List<Segment> Segments;   // when set, only these parts are kept, joined in order; trim is ignored
@@ -214,7 +214,7 @@ namespace IdleTrim
 
         static int Clamp(int x, int lo, int hi) { return Math.Max(lo, Math.Min(hi, x)); }
 
-        public static string VideoEncoder(Settings s) { return s.Encoder ?? (s.Nvenc ? "h264_nvenc" : "libx264"); }
+        public static string VideoEncoder(Settings s) { return s.Encoder ?? "libx264"; }
 
         // The encoder that writes the source's own codec: on the GPU when it can, otherwise on the CPU. Null if none is available.
         public static string OriginalEncoder(string ffmpeg, VideoInfo v)

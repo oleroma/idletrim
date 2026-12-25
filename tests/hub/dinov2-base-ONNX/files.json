@@ -1,0 +1,56 @@
+{
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "size": 1519
+  },
+  {
+   "rfilename": "README.md",
+   "size": 318
+  },
+  {
+   "rfilename": "config.json",
+   "size": 988
+  },
+  {
+   "rfilename": "onnx/model.onnx",
+   "size": 346608174
+  },
+  {
+   "rfilename": "onnx/model_bnb4.onnx",
+   "size": 54656496
+  },
+  {
+   "rfilename": "onnx/model_fp16.onnx",
+   "size": 175551811
+  },
+  {
+   "rfilename": "onnx/model_int8.onnx",
+   "size": 90948899
+  },
+  {
+   "rfilename": "onnx/model_q4.onnx",
+   "size": 59964384
+  },
+  {
+   "rfilename": "onnx/model_q4f16.onnx",
+   "size": 53469014
+  },
+  {
+   "rfilename": "onnx/model_quantized.onnx",
+   "size": 90948899
+  },
+  {
+   "rfilename": "onnx/model_uint8.onnx",
+   "size": 90948899
+  },
+  {
+   "rfilename": "preprocessor_config.json",
+   "size": 436
+  },
+  {
+   "rfilename": "quantize_config.json",
+   "size": 310
+  }
+ ]
+}
