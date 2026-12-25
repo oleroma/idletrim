@@ -1,0 +1,168 @@
+{
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "size": 1519
+  },
+  {
+   "rfilename": "README.md",
+   "size": 531
+  },
+  {
+   "rfilename": "added_tokens.json",
+   "size": 34604
+  },
+  {
+   "rfilename": "config.json",
+   "size": 2243
+  },
+  {
+   "rfilename": "generation_config.json",
+   "size": 3772
+  },
+  {
+   "rfilename": "merges.txt",
+   "size": 493869
+  },
+  {
+   "rfilename": "normalizer.json",
+   "size": 52666
+  },
+  {
+   "rfilename": "onnx/decoder_model.onnx",
+   "size": 118397483
+  },
+  {
+   "rfilename": "onnx/decoder_model_bnb4.onnx",
+   "size": 85963382
+  },
+  {
+   "rfilename": "onnx/decoder_model_fp16.onnx",
+   "size": 59370049
+  },
+  {
+   "rfilename": "onnx/decoder_model_int8.onnx",
+   "size": 30461071
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged.onnx",
+   "size": 118553827
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_bnb4.onnx",
+   "size": 86124414
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_fp16.onnx",
+   "size": 59593896
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_int8.onnx",
+   "size": 30719241
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_q4.onnx",
+   "size": 86713702
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_quantized.onnx",
+   "size": 30719241
+  },
+  {
+   "rfilename": "onnx/decoder_model_merged_uint8.onnx",
+   "size": 30719271
+  },
+  {
+   "rfilename": "onnx/decoder_model_q4.onnx",
+   "size": 86552958
+  },
+  {
+   "rfilename": "onnx/decoder_model_quantized.onnx",
+   "size": 30461071
+  },
+  {
+   "rfilename": "onnx/decoder_model_uint8.onnx",
+   "size": 30461101
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model.onnx",
+   "size": 113638998
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_bnb4.onnx",
+   "size": 85258697
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_fp16.onnx",
+   "size": 56961977
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_int8.onnx",
+   "size": 29220476
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_q4.onnx",
+   "size": 85774593
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_quantized.onnx",
+   "size": 29220476
+  },
+  {
+   "rfilename": "onnx/decoder_with_past_model_uint8.onnx",
+   "size": 29220499
+  },
+  {
+   "rfilename": "onnx/encoder_model.onnx",
+   "size": 32904992
+  },
+  {
+   "rfilename": "onnx/encoder_model_bnb4.onnx",
+   "size": 8578451
+  },
+  {
+   "rfilename": "onnx/encoder_model_fp16.onnx",
+   "size": 16519192
+  },
+  {
+   "rfilename": "onnx/encoder_model_int8.onnx",
+   "size": 10124977
+  },
+  {
+   "rfilename": "onnx/encoder_model_q4.onnx",
+   "size": 9020667
+  },
+  {
+   "rfilename": "onnx/encoder_model_quantized.onnx",
+   "size": 10124990
+  },
+  {
+   "rfilename": "onnx/encoder_model_uint8.onnx",
+   "size": 10124990
+  },
+  {
+   "rfilename": "preprocessor_config.json",
+   "size": 339
+  },
+  {
+   "rfilename": "quantize_config.json",
+   "size": 10126
+  },
+  {
+   "rfilename": "special_tokens_map.json",
+   "size": 2194
+  },
+  {
+   "rfilename": "tokenizer.json",
+   "size": 2480466
+  },
+  {
+   "rfilename": "tokenizer_config.json",
+   "size": 282683
+  },
+  {
+   "rfilename": "vocab.json",
+   "size": 1036584
+  }
+ ]
+}

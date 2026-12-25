@@ -120,65 +120,67 @@ namespace IdleTrim
             return id == null ? null : BuiltIn.Concat(Custom()).FirstOrDefault(m => m.Id == id);
         }
 
+        // Reads one of Hugging Face's JSON files. Tests replace it with saved copies.
+        internal static Func<string, JsonDocument> GetJson = url =>
+        {
+            using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) })
+            using (var r = http.GetAsync(url).Result)
+            {
+                if (!r.IsSuccessStatusCode) throw new Exception("Hugging Face said " + (int)r.StatusCode + " for " + url);
+                return JsonDocument.Parse(r.Content.ReadAsStringAsync().Result);
+            }
+        };
+
         // Looks a repo up on Hugging Face and adds it if it's an ONNX SigLIP or DINOv2 model. Returns it, or throws why not.
         public static ModelInfo AddFromHub(string repoId)
         {
             repoId = repoId.Trim().Trim('/');
             if (repoId.StartsWith("https://huggingface.co/")) repoId = repoId.Substring("https://huggingface.co/".Length).Trim('/');
-            using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) })
+            var sizes = new Dictionary<string, long>();
+            using (var info = GetJson("https://huggingface.co/api/models/" + repoId + "?blobs=true"))
+                foreach (var s in info.RootElement.GetProperty("siblings").EnumerateArray())
+                    sizes[s.GetProperty("rfilename").GetString()] = s.TryGetProperty("size", out var z) ? z.GetInt64() : 0;
+            string type;
+            using (var config = GetJson("https://huggingface.co/" + repoId + "/resolve/main/config.json"))
+                type = config.RootElement.TryGetProperty("model_type", out var t) ? t.GetString() : "";
+            JsonElement pre;
+            using (var p = GetJson("https://huggingface.co/" + repoId + "/resolve/main/preprocessor_config.json")) pre = p.RootElement.Clone();
+
+            Func<string, string> pick = name =>
+                sizes.ContainsKey("onnx/" + name + "_fp16.onnx") ? "onnx/" + name + "_fp16.onnx" : sizes.ContainsKey("onnx/" + name + ".onnx") ? "onnx/" + name + ".onnx" : null;
+            float[] mean = pre.TryGetProperty("image_mean", out var mn) ? mn.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Half;
+            float[] std = pre.TryGetProperty("image_std", out var sd) ? sd.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Half;
+            Func<string, int> side = prop => pre.TryGetProperty(prop, out var sz) && sz.ValueKind == JsonValueKind.Object && sz.TryGetProperty("height", out var h) ? h.GetInt32() : 0;
+
+            var m = new ModelInfo { Id = repoId, Name = repoId.Split('/').Last(), Mean = mean, Std = std, Note = "Added from Hugging Face." };
+            if (type.StartsWith("siglip"))
             {
-                Func<string, JsonDocument> get = url =>
-                {
-                    var r = http.GetAsync(url).Result;
-                    if (!r.IsSuccessStatusCode) throw new Exception("Hugging Face said " + (int)r.StatusCode + " for " + url);
-                    return JsonDocument.Parse(r.Content.ReadAsStringAsync().Result);
-                };
-                var sizes = new Dictionary<string, long>();
-                using (var info = get("https://huggingface.co/api/models/" + repoId + "?blobs=true"))
-                    foreach (var s in info.RootElement.GetProperty("siblings").EnumerateArray())
-                        sizes[s.GetProperty("rfilename").GetString()] = s.TryGetProperty("size", out var z) ? z.GetInt64() : 0;
-                string type;
-                using (var config = get("https://huggingface.co/" + repoId + "/resolve/main/config.json"))
-                    type = config.RootElement.TryGetProperty("model_type", out var t) ? t.GetString() : "";
-                JsonElement pre;
-                using (var p = get("https://huggingface.co/" + repoId + "/resolve/main/preprocessor_config.json")) pre = p.RootElement.Clone();
-
-                Func<string, string> pick = name =>
-                    sizes.ContainsKey("onnx/" + name + "_fp16.onnx") ? "onnx/" + name + "_fp16.onnx" : sizes.ContainsKey("onnx/" + name + ".onnx") ? "onnx/" + name + ".onnx" : null;
-                float[] mean = pre.TryGetProperty("image_mean", out var mn) ? mn.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Half;
-                float[] std = pre.TryGetProperty("image_std", out var sd) ? sd.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Half;
-                Func<string, int> side = prop => pre.TryGetProperty(prop, out var sz) && sz.ValueKind == JsonValueKind.Object && sz.TryGetProperty("height", out var h) ? h.GetInt32() : 0;
-
-                var m = new ModelInfo { Id = repoId, Name = repoId.Split('/').Last(), Mean = mean, Std = std, Note = "Added from Hugging Face." };
-                if (type.StartsWith("siglip"))
-                {
-                    m.Kind = ModelKind.Prompts;
-                    m.VisionFile = pick("vision_model");
-                    m.TextFile = pick("text_model");
-                    if (m.VisionFile == null || m.TextFile == null || !sizes.ContainsKey("tokenizer.json"))
-                        throw new Exception("This repo has no ONNX vision_model and text_model with a tokenizer.json, which IdleTrim needs.");
-                    m.Files.AddRange(new[] { m.VisionFile, m.TextFile, "tokenizer.json" });
-                    m.InputSize = side("size") > 0 ? side("size") : 224;
-                }
-                else if (type.StartsWith("dinov2"))
-                {
-                    m.Kind = ModelKind.Visual;
-                    m.VisionFile = pick("model");
-                    if (m.VisionFile == null) throw new Exception("This repo has no ONNX model.onnx, which IdleTrim needs.");
-                    m.Files.Add(m.VisionFile);
-                    m.InputSize = side("crop_size") > 0 ? side("crop_size") : 224;
-                }
-                else throw new Exception("IdleTrim can use SigLIP and DINOv2 models; this one is \"" + type + "\".");
-                foreach (var f in m.Files.ToList()) if (sizes.ContainsKey(f + "_data")) m.Files.Add(f + "_data");
-                m.DownloadMB = m.Files.Sum(f => sizes.TryGetValue(f, out var b) ? b : 0) / 1e6;
-
-                var custom = Custom();
-                custom.RemoveAll(c => c.Id == m.Id);
-                if (BuiltIn.All(b => b.Id != m.Id)) custom.Add(m);
-                Directory.CreateDirectory(Analysis.DataDir);
-                File.WriteAllText(CustomPath, JsonSerializer.Serialize(custom, new JsonSerializerOptions { WriteIndented = true }));
-                return Find(m.Id);
+                m.Kind = ModelKind.Prompts;
+                m.VisionFile = pick("vision_model");
+                m.TextFile = pick("text_model");
+                if (m.VisionFile == null || m.TextFile == null || !sizes.ContainsKey("tokenizer.json"))
+                    throw new Exception("This repo has no ONNX vision_model and text_model with a tokenizer.json, which IdleTrim needs.");
+                m.Files.AddRange(new[] { m.VisionFile, m.TextFile, "tokenizer.json" });
+                m.InputSize = side("size") > 0 ? side("size") : 224;
             }
+            else if (type.StartsWith("dinov2"))
+            {
+                m.Kind = ModelKind.Visual;
+                m.VisionFile = pick("model");
+                if (m.VisionFile == null) throw new Exception("This repo has no ONNX model.onnx, which IdleTrim needs.");
+                m.Files.Add(m.VisionFile);
+                m.InputSize = side("crop_size") > 0 ? side("crop_size") : 224;
+            }
+            else throw new Exception("IdleTrim can use SigLIP and DINOv2 models; this one is \"" + type + "\".");
+            foreach (var f in m.Files.ToList()) if (sizes.ContainsKey(f + "_data")) m.Files.Add(f + "_data");
+            m.DownloadMB = m.Files.Sum(f => sizes.TryGetValue(f, out var b) ? b : 0) / 1e6;
+
+            var custom = Custom();
+            custom.RemoveAll(c => c.Id == m.Id);
+            if (BuiltIn.All(b => b.Id != m.Id)) custom.Add(m);
+            Directory.CreateDirectory(Analysis.DataDir);
+            File.WriteAllText(CustomPath, JsonSerializer.Serialize(custom, new JsonSerializerOptions { WriteIndented = true }));
+            return Find(m.Id);
         }
     }
 
