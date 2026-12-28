@@ -326,22 +326,13 @@ namespace IdleTrim
             return list;
         }
 
-        // Same, but a split (the step a new part starts at) also ends a run.
+        // The run of equal keep/cut steps that contains step i. A split (the step a new part starts at) also ends it.
         public static void RunAt(bool[] keep, int i, HashSet<int> splits, out int start, out int end)
         {
             start = i;
             end = i;
             while (start > 0 && keep[start - 1] == keep[i] && !splits.Contains(start)) start--;
             while (end < keep.Length - 1 && keep[end + 1] == keep[i] && !splits.Contains(end + 1)) end++;
-        }
-
-        // The run of equal keep/cut steps that contains step i.
-        public static void RunAt(bool[] keep, int i, out int start, out int end)
-        {
-            start = i;
-            end = i;
-            while (start > 0 && keep[start - 1] == keep[i]) start--;
-            while (end < keep.Length - 1 && keep[end + 1] == keep[i]) end++;
         }
     }
 }
